@@ -54,6 +54,26 @@ Wiedergabe gehen an die `remote`-Entität (z. B. Google TV / Android TV) oder an
 den Receiver. Der Knopf „Fernbedienung“ erscheint, sobald bei mindestens einer Quelle `remote` oder
 `webos` eingetragen ist.
 
+### Radio
+
+Hat der Receiver Chromecast eingebaut, kann die Karte Radiosender (Integration **Radio Browser**)
+direkt starten: Sender-Tasten und optional eine Sendersuche. Ist der Receiver aus, wird er eingeschaltet
+und auf die Cast-Quelle umgestellt. Der laufende Sender wird in der Statuszeile, als markierte Taste und
+in einer „LIVE“-Zeile mit Pause-Taste angezeigt (erkannt an der Stream-Adresse des Chromecast).
+
+```yaml
+  cast: media_player.pioneer_sc_lx501_4d60b5        # Chromecast im Receiver
+  cast_quelle: Network                              # optional, Quelle für Cast (Standard: Network)
+  suche: true                                       # optional, Sendersuche
+  laender: [AT, DE]                                 # optional, Länder für die Suche (Standard: AT)
+  sender:
+    - { name: FM4, id: "media-source://radio_browser/1e13ed4e-daa9-4728-8550-e08d89c1c8e7", icon: mdi:radio }
+    - { name: Ö3, id: "media-source://radio_browser/e723f7f8-0db1-4bc5-a64c-64d8377f9f9a", icon: mdi:radio }
+```
+
+Die Medien-ID eines Senders findest du unter **Medien** → **Radio Browser** (Sender abspielen, dann
+in den Entwicklerwerkzeugen beim Chromecast nachsehen) oder du nutzt einfach die Sendersuche.
+
 ## Lizenz
 
 MIT
